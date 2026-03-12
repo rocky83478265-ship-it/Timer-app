@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secure Countdown Timer</title>
+<style>
+body{
+font-family: Arial;
+text-align:center;
+margin-top:80px;
+background:#111;
+color:white;
+}
+#timer{
+font-size:60px;
+margin:20px;
+}
+input{
+padding:10px;
+font-size:18px;
+width:120px;
+text-align:center;
+}
+button{
+padding:10px 20px;
+font-size:18px;
+margin:10px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+.start{background:green;color:white;}
+.stop{background:red;color:white;}
+.restart{background:orange;color:white;}
+</style>
+</head>
+
+<body>
+
+<h1>Secure Countdown Timer</h1>
+
+<input id="minutes" type="number" placeholder="Minutes">
+
+<div id="timer">00:00</div>
+
+<button class="start" onclick="startTimer()">Start</button>
+<button class="stop" onclick="stopTimer()">Stop</button>
+<button class="restart" onclick="restartTimer()">Restart</button>
+
+<audio id="alarm">
+<source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let time = 0;
+let interval;
+let running = false;
+const password = "pranav@04014";
+
+function startTimer(){
+if(running) return;
+
+let minutes = document.getElementById("minutes").value;
+time = minutes * 60;
+
+if(time <= 0){
+alert("Enter time in minutes");
+return;
+}
+
+running = true;
+
+interval = setInterval(function(){
+
+let min = Math.floor(time/60);
+let sec = time % 60;
+
+document.getElementById("timer").innerText =
+String(min).padStart(2,'0') + ":" + String(sec).padStart(2,'0');
+
+time--;
+
+if(time < 0){
+clearInterval(interval);
+running = false;
+document.getElementById("alarm").play();
+alert("Time Finished!");
+}
+
+},1000);
+}
+
+function stopTimer(){
+let pass = prompt("Enter password to stop timer");
+
+if(pass === password){
+clearInterval(interval);
+running = false;
+alert("Timer stopped");
+}else{
+alert("Wrong password");
+}
+}
+
+function restartTimer(){
+let pass = prompt("Enter password to restart");
+
+if(pass === password){
+clearInterval(interval);
+running = false;
+document.getElementById("timer").innerText = "00:00";
+alert("Timer restarted");
+}else{
+alert("Wrong password");
+}
+}
+</script>
+
+</body>
+</html>
